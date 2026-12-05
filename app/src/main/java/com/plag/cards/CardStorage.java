@@ -1,7 +1,6 @@
 package com.plag.cards;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -32,10 +31,10 @@ public final class CardStorage {
                         item.optString("format", "CODE_128")
                 );
                 card.image = item.optString("image", "");
+                card.preset = item.optString("preset", "auto");
                 result.add(card);
             }
         } catch (Exception ignored) {
-            // A damaged preference should not prevent the app from opening.
         }
         return result;
     }
@@ -50,9 +49,9 @@ public final class CardStorage {
                 item.put("code", card.code);
                 item.put("format", card.format);
                 item.put("image", card.image);
+                item.put("preset", card.preset);
                 array.put(item);
             } catch (Exception ignored) {
-                // Values are simple strings, so this should never happen.
             }
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -60,5 +59,6 @@ public final class CardStorage {
                 .putString(KEY, array.toString())
                 .apply();
         CardsWidget.refresh(context);
+        PaymentWidget.refresh(context);
     }
 }

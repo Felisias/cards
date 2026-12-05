@@ -8,14 +8,43 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.PlagCards">
+
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="barcode_ui" />
+
         <activity android:name=".CardDisplayActivity" android:exported="false" />
-        <receiver android:name=".CardsWidget" android:exported="false" android:label="Карты 2 × 1">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cards_widget_info" />
+        <activity android:name=".PaymentChooserActivity" android:exported="false" />
+
+        <receiver
+            android:name=".CardsWidget"
+            android:exported="false"
+            android:label="Карты 2 × 1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cards_widget_info" />
         </receiver>
+
+        <service
+            android:name=".CardsWidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS"
+            android:exported="false" />
+
+        <receiver
+            android:name=".PaymentWidget"
+            android:exported="false"
+            android:label="Оплата 1 × 1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/payment_widget_info" />
+        </receiver>
+
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

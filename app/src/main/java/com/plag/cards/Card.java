@@ -9,6 +9,7 @@ public class Card implements Serializable {
     public String code;
     public String format;
     public String image = "";
+    public String preset = "auto";
 
     public Card(String id, String name, String code, String format) {
         this.id = id;

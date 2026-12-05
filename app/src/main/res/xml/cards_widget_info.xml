@@ -1,6 +1,11 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="110dp" android:minHeight="40dp"
-    android:targetCellWidth="2" android:targetCellHeight="1"
-    android:initialLayout="@layout/cards_widget" android:previewLayout="@layout/cards_widget"
-    android:previewImage="@drawable/ic_cards" android:updatePeriodMillis="0"
-    android:resizeMode="horizontal" android:widgetCategory="home_screen" />
+    android:minWidth="180dp"
+    android:minHeight="72dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:initialLayout="@layout/cards_widget"
+    android:previewLayout="@layout/cards_widget"
+    android:previewImage="@drawable/ic_cards"
+    android:updatePeriodMillis="0"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />
