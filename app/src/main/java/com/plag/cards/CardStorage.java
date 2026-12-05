@@ -25,12 +25,14 @@ public final class CardStorage {
             JSONArray array = new JSONArray(raw);
             for (int i = 0; i < array.length(); i++) {
                 JSONObject item = array.getJSONObject(i);
-                result.add(new Card(
+                Card card = new Card(
                         item.optString("id", UUID.randomUUID().toString()),
                         item.optString("name", "Без названия"),
                         item.optString("code", ""),
                         item.optString("format", "CODE_128")
-                ));
+                );
+                card.image = item.optString("image", "");
+                result.add(card);
             }
         } catch (Exception ignored) {
             // A damaged preference should not prevent the app from opening.
@@ -47,6 +49,7 @@ public final class CardStorage {
                 item.put("name", card.name);
                 item.put("code", card.code);
                 item.put("format", card.format);
+                item.put("image", card.image);
                 array.put(item);
             } catch (Exception ignored) {
                 // Values are simple strings, so this should never happen.
@@ -56,5 +59,6 @@ public final class CardStorage {
                 .edit()
                 .putString(KEY, array.toString())
                 .apply();
+        CardsWidget.refresh(context);
     }
 }

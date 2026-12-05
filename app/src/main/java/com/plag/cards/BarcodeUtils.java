@@ -43,20 +43,17 @@ public final class BarcodeUtils {
 
     public static Bitmap createBitmap(String value, String formatName, int width, int height) {
         BarcodeFormat format = formatFromName(formatName);
-        if (format == BarcodeFormat.QR_CODE) {
-            width = Math.min(width, height);
+        if (format == BarcodeFormat.QR_CODE || format == BarcodeFormat.DATA_MATRIX || format == BarcodeFormat.AZTEC) {
+            width = height = Math.min(width, height);
         }
         Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
-        hints.put(EncodeHintType.MARGIN, 2);
+        hints.put(EncodeHintType.MARGIN, format == BarcodeFormat.QR_CODE ? 4 : 10);
         try {
             BitMatrix matrix = new MultiFormatWriter().encode(value, format, width, height, hints);
-            Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            for (int x = 0; x < width; x++) {
-                for (int y = 0; y < height; y++) {
-                    bitmap.setPixel(x, y, matrix.get(x, y) ? Color.BLACK : Color.WHITE);
-                }
-            }
-            return bitmap;
+            int w = matrix.getWidth(), h = matrix.getHeight();
+            int[] pixels = new int[w*h];
+            for (int y=0;y<h;y++) for(int x=0;x<w;x++) pixels[y*w+x]=matrix.get(x,y)?Color.BLACK:Color.WHITE;
+            return Bitmap.createBitmap(pixels,w,h,Bitmap.Config.ARGB_8888);
         } catch (Exception ignored) {
             return Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
         }
